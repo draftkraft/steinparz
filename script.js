@@ -391,7 +391,7 @@ addEventListener('scroll', markScrolled, { passive: true });
 markScrolled();
 
 // Inquiry origin: the page the form was sent from and campaign labels in the current address go
-// into the inquiry e-mail itself. Nothing is stored on the device and no click ID is passed on.
+// into the inquiry e-mail itself. Nothing is stored on the device and no click ID goes into the e-mail.
 document.querySelectorAll('.contact-form').forEach(form => {
   form.addEventListener('submit', () => {
     const query = new URLSearchParams(location.search);
