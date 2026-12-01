@@ -1,4 +1,6 @@
 # Publishes the built site with GitHub Actions instead of the legacy Pages builder, which stalled for ~11 minutes and then failed.
+# Upload and deployment are separate jobs, and the deployment is tried a second time after a pause: about one run in four
+# used to fail with 'No artifacts named "github-pages" were found' because the artifact was not yet visible right after the upload.
 name: Deploy site
 on:
   push:
@@ -12,17 +14,28 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.retry.outputs.page_url || steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
