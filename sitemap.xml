@@ -283,6 +283,110 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/anfahrt/" />
   </url>
   <url>
+    <loc>https://teichhof.com/grundriss/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/grundriss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/floor-plan/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://teichhof.com/it/planimetria/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://teichhof.com/fr/plan/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://teichhof.com/sl/tloris/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://teichhof.com/hu/alaprajz/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://teichhof.com/cs/pudorys/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://teichhof.com/sk/podorys/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/grundriss/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/en/floor-plan/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/grundriss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/floor-plan/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://teichhof.com/it/planimetria/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://teichhof.com/fr/plan/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://teichhof.com/sl/tloris/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://teichhof.com/hu/alaprajz/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://teichhof.com/cs/pudorys/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://teichhof.com/sk/podorys/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/grundriss/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/it/planimetria/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/grundriss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/floor-plan/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://teichhof.com/it/planimetria/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://teichhof.com/fr/plan/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://teichhof.com/sl/tloris/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://teichhof.com/hu/alaprajz/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://teichhof.com/cs/pudorys/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://teichhof.com/sk/podorys/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/grundriss/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/fr/plan/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/grundriss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/floor-plan/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://teichhof.com/it/planimetria/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://teichhof.com/fr/plan/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://teichhof.com/sl/tloris/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://teichhof.com/hu/alaprajz/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://teichhof.com/cs/pudorys/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://teichhof.com/sk/podorys/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/grundriss/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/sl/tloris/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/grundriss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/floor-plan/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://teichhof.com/it/planimetria/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://teichhof.com/fr/plan/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://teichhof.com/sl/tloris/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://teichhof.com/hu/alaprajz/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://teichhof.com/cs/pudorys/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://teichhof.com/sk/podorys/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/grundriss/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/hu/alaprajz/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/grundriss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/floor-plan/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://teichhof.com/it/planimetria/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://teichhof.com/fr/plan/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://teichhof.com/sl/tloris/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://teichhof.com/hu/alaprajz/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://teichhof.com/cs/pudorys/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://teichhof.com/sk/podorys/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/grundriss/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/cs/pudorys/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/grundriss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/floor-plan/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://teichhof.com/it/planimetria/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://teichhof.com/fr/plan/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://teichhof.com/sl/tloris/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://teichhof.com/hu/alaprajz/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://teichhof.com/cs/pudorys/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://teichhof.com/sk/podorys/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/grundriss/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/sk/podorys/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/grundriss/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/floor-plan/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://teichhof.com/it/planimetria/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://teichhof.com/fr/plan/" />
+    <xhtml:link rel="alternate" hreflang="sl" href="https://teichhof.com/sl/tloris/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://teichhof.com/hu/alaprajz/" />
+    <xhtml:link rel="alternate" hreflang="cs" href="https://teichhof.com/cs/pudorys/" />
+    <xhtml:link rel="alternate" hreflang="sk" href="https://teichhof.com/sk/podorys/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/grundriss/" />
+  </url>
+  <url>
     <loc>https://teichhof.com/ausfluege/</loc>
     <lastmod>2026-12-01</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/ausfluege/" />
