@@ -1002,6 +1002,8 @@ footer { flex-wrap: wrap; }
 .gallery-track .photo-4, .gallery-track .photo-5 { aspect-ratio: 4/3; }
 .gallery-track .photo-6 { grid-column: 1/-1; aspect-ratio: 16/8; }
 .faq { padding-top: 0; padding-bottom: 110px; }
+/* After the full-width winter picture the heading needs room; after a padded section it does not. */
+.winter-scene + .faq { padding-top: 70px; }
 .faq h2 { font-size: clamp(28.8px,2.88vw,41.4px); margin-bottom: 35px; }
 .faq details { border-top: 1px solid var(--line); padding: 20px 0; }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
@@ -1023,6 +1025,7 @@ footer { flex-wrap: wrap; }
   .gallery-track .photo-1, .gallery-track .photo-2 { aspect-ratio: 4/5; }
   .language-links { display: flex; gap: 15px 20px; }
   .faq { padding-bottom: 65px; }
+  .winter-scene + .faq { padding-top: 45px; }
   .faq summary { font-size: 18px; }
   .stay-facts span { overflow-wrap: anywhere; }
 }
@@ -1319,7 +1322,7 @@ header > a.header-cta:focus-visible, .legal-top > a.header-cta:focus-visible { o
   header.is-scrolled { padding-top: 10px; padding-bottom: 10px; }
 }
 @media (max-width: 380px) { header > a.header-cta { padding: 11px 10px; gap: 6px; } header .language-label { width: 52px; } }
-@media (min-width: 1101px) { header nav a[href="#buchungswahl"] { display: none; } }
+@media (min-width: 1101px) { header nav a[href$="#buchungswahl"] { display: none; } }
 .legal-top > a.button.cream.header-cta { background: var(--ink); color: var(--paper); } .legal-top > a.button.cream.header-cta:hover { background: #34503f; }
 
 /* All boxed buttons share one compact height (about 50px) with balanced side padding. */
@@ -1506,7 +1509,7 @@ body main .landing-reviews p.source-note:not(.eyebrow), body main .landing-revie
 
 /* "Angebote" dropdown in the header menu (German pages): the landing pages. */
 .nav-group { position: relative; }
-.nav-more { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+.nav-more { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; margin: 0; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
 .nav-more span { font-size: .8em; transition: transform .2s; }
 .nav-more:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .nav-menu a[aria-current] { color: #bdc7a9; }
@@ -1520,6 +1523,9 @@ body main .landing-reviews p.source-note:not(.eyebrow), body main .landing-revie
   .nav-menu a:first-child { margin-top: 12px; } .nav-menu a:last-child { margin-bottom: 14px; }
   .nav-menu a:after { bottom: 4px; }
 }
+/* Seven entries next to the language switch and the booking button: tighter spacing on narrow desktop windows. */
+@media (min-width: 1101px) { header nav > a, .nav-menu a { white-space: nowrap; } }
+@media (min-width: 1101px) and (max-width: 1330px) { header { gap: 14px; } header nav { gap: 15px; } body header > a.button.cream.header-cta { padding: 0 14px; gap: 10px; } header .language-label { width: 68px; gap: 6px; } }
 @media (max-width: 1100px) {
   /* In the full-screen menu the landing pages are listed below their heading; nothing has to be opened. */
   .menu-open header nav { overflow-y: auto; justify-content: safe center; }
@@ -1554,3 +1560,58 @@ body main .landing-reviews p.source-note:not(.eyebrow), body main .landing-revie
 /* Hero link on hover: the cream button hover used to put a pale background behind pale text. It stays white on the photo,
    only the line below turns solid. */
 .hero .button.cream:hover, .hero .button.cream:focus-visible { background: none; color: #fff; border-bottom-color: #fff; }
+
+/* Day-trip page: cards with photo, drive time, short text and two links. */
+.activities-page .legal-content { max-width: 1240px; }
+.activities-page .legal-content h1 { margin-bottom: 35px; }
+.trips-nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.activities-page .trips-nav a { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 14.4px; text-decoration: none; background: #fff8; }
+.activities-page .trips-nav a:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.activities-page .trips { margin-top: 70px; scroll-margin-top: 150px; }
+.activities-page .trips h2 { font: 400 clamp(27px,2.6vw,36px)/1.2 Georgia,serif; letter-spacing: -.8px; margin-bottom: 26px; }
+.trip-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; }
+.trip { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.trip-photo { position: relative; aspect-ratio: 4 / 3; background: #dfe3d6; }
+.trip-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.trip-blank { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.trip-blank svg { width: 64px; height: 54px; fill: none; stroke: #8b9682; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.trip-photo .trip-time { position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 5px 11px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trip-drive { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.trip-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.trip-body h3 { font: 400 21px/1.3 Georgia,serif; letter-spacing: -.3px; margin: 0 0 6px; }
+.trip-body p { margin: 0; font-size: 14.4px; line-height: 1.55; color: var(--muted); }
+.trip-body .trip-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: auto; padding-top: 16px; color: var(--ink); }
+.trips-credits { margin-top: 70px; padding-top: 25px; border-top: 1px solid var(--line); font-size: 12.6px; color: var(--muted); }
+.activities-page .trips-credits h2 { font-size: 16px; margin-bottom: 8px; }
+.trips-credits p { margin: 0 0 8px; }
+.trips-credits ul { list-style: none; margin: 0; padding: 0; columns: 3 260px; column-gap: 30px; }
+.trips-credits li { break-inside: avoid; margin-bottom: 4px; }
+@media (max-width: 1000px) { .trip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .trip-grid { grid-template-columns: 1fr; gap: 24px; } .activities-page .trips { margin-top: 50px; scroll-margin-top: 110px; } }
+
+/* Guest pages (activities, eating out, shopping): the home page's header, solid from the start because there is no photo behind it. */
+.guest-page > header { background: rgba(38, 59, 48, .97); }
+.guest-page .legal-content { padding-top: 190px; }
+#main-nav > a[aria-current], #main-nav .nav-more[aria-current] { color: #bdc7a9; }
+@media (max-width: 1100px) { .guest-page .legal-content { padding-top: 130px; } }
+/* Cards on the guest pages: darker copy on white, links as two clear buttons, a gentle lift on hover. */
+.trip { box-shadow: 0 1px 2px #1f2d2512; transition: transform .2s, box-shadow .2s; }
+.trip-photo { overflow: hidden; }
+.trip-photo img { transition: transform .5s; }
+@media (hover: hover) { .trip:hover { transform: translateY(-3px); box-shadow: 0 14px 30px #1f2d2524; } .trip:hover .trip-photo img { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .trip, .trip-photo img { transition: none; } .trip:hover { transform: none; } .trip:hover .trip-photo img { transform: none; } }
+.trip-body { padding: 20px 22px 22px; }
+.trip-body p { font-size: 15.3px; line-height: 1.6; color: #45524a; }
+.trip-photo .trip-time { font-size: 13.5px; padding: 6px 12px; }
+.trip-body .trip-links { gap: 10px; padding-top: 20px; }
+.trip-body .trip-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border: 1px solid var(--ink); border-radius: 999px; font-size: 14px; line-height: 1; text-decoration: none; color: var(--ink); background: none; }
+.trip-body .trip-links a:first-child { background: var(--ink); color: var(--paper); }
+.trip-body .trip-links a:hover { background: #34503f; border-color: #34503f; color: var(--paper); }
+.trip-body .trip-links a:after { display: none; }
+.trip-body .trip-links a:focus-visible { outline: 3px solid #7f9a76; outline-offset: 2px; }
+.activities-page .trips-nav a { font-size: 15px; padding: 10px 18px; background: #fff; }
+.activities-page .trips-nav a:focus-visible { outline: 3px solid #7f9a76; outline-offset: 2px; }
+.guest-page .trips-credits { font-size: 13px; }
+/* Eating and shopping pages: the cards of the activity page, with the place under the name. */
+.trip-body .food-place { font-size: 12.6px; letter-spacing: .4px; text-transform: uppercase; margin: -2px 0 8px; }
+.food-note { margin: 45px 0 0; font-size: 12.6px; color: var(--muted); }

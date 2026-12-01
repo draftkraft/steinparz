@@ -8,49 +8,52 @@ function alignPageViewport() {
 window.addEventListener('pageshow', () => requestAnimationFrame(alignPageViewport));
 window.addEventListener('orientationchange', () => requestAnimationFrame(alignPageViewport));
 
+// Photo viewer: only on pages that have one (the guest pages for activities, eating out and shopping do not).
 const dialog = document.querySelector('dialog');
-const photo = dialog.querySelector('img');
-const allPhotos = [...document.querySelectorAll('[data-photo]')];
-let gallery = allPhotos;
-let opener;
-let current = 0;
-function showPhoto(index) {
-  current = (index + gallery.length) % gallery.length;
-  const item = gallery[current];
-  photo.src = item.dataset.photo;
-  photo.alt = item.querySelector('img').alt;
-  dialog.querySelector('p').textContent = item.dataset.caption;
-  dialog.querySelector('.photo-count').textContent = `${current + 1} / ${gallery.length}`;
-}
-allPhotos.forEach(button => {
-  button.addEventListener('click', () => {
-    opener = button;
-    // Arrows only switch within the group of the clicked image (photos or floor plans).
-    gallery = allPhotos.filter(item => item.dataset.group === button.dataset.group);
-    showPhoto(gallery.indexOf(button));
-    dialog.showModal();
-    document.body.style.overflow = 'hidden';
+if (dialog) {
+  const photo = dialog.querySelector('img');
+  const allPhotos = [...document.querySelectorAll('[data-photo]')];
+  let gallery = allPhotos;
+  let opener;
+  let current = 0;
+  function showPhoto(index) {
+    current = (index + gallery.length) % gallery.length;
+    const item = gallery[current];
+    photo.src = item.dataset.photo;
+    photo.alt = item.querySelector('img').alt;
+    dialog.querySelector('p').textContent = item.dataset.caption;
+    dialog.querySelector('.photo-count').textContent = `${current + 1} / ${gallery.length}`;
+  }
+  allPhotos.forEach(button => {
+    button.addEventListener('click', () => {
+      opener = button;
+      // Arrows only switch within the group of the clicked image (photos or floor plans).
+      gallery = allPhotos.filter(item => item.dataset.group === button.dataset.group);
+      showPhoto(gallery.indexOf(button));
+      dialog.showModal();
+      document.body.style.overflow = 'hidden';
+    });
   });
-});
-dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-dialog.querySelector('.photo-prev').addEventListener('click', () => showPhoto(current - 1));
-dialog.querySelector('.photo-next').addEventListener('click', () => showPhoto(current + 1));
-dialog.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    showPhoto(current + (event.key === 'ArrowRight' ? 1 : -1));
-  }
-});
-dialog.addEventListener('click', event => {
-  if (event.target === dialog) {
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  }
-});
-dialog.addEventListener('close', () => {
-  document.body.style.overflow = '';
-  opener?.focus();
-});
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.photo-prev').addEventListener('click', () => showPhoto(current - 1));
+  dialog.querySelector('.photo-next').addEventListener('click', () => showPhoto(current + 1));
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      showPhoto(current + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    }
+  });
+  dialog.addEventListener('close', () => {
+    document.body.style.overflow = '';
+    opener?.focus();
+  });
+}
 // Never intercept scrolling; reveal only supporting copy, with motion preferences respected.
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
@@ -92,21 +95,20 @@ menuButton.addEventListener('click', () => {
   menuButton.setAttribute('aria-expanded', String(open));
 });
 document.querySelectorAll('#main-nav a').forEach(link => link.addEventListener('click', closeMenu));
-// "Angebote" dropdown (German pages): opens on hover and keyboard focus through CSS, on click and touch through this toggle.
-const offersButton = document.querySelector('.nav-more');
-if (offersButton) {
-  const setOffers = open => {
-    offersButton.parentElement.classList.toggle('is-open', open);
-    offersButton.setAttribute('aria-expanded', String(open));
+// Dropdowns in the menu ("Das Haus", "Angebote"): they open on hover and keyboard focus through CSS, on click and touch through this toggle.
+document.querySelectorAll('.nav-more').forEach(button => {
+  const setOpen = open => {
+    button.parentElement.classList.toggle('is-open', open);
+    button.setAttribute('aria-expanded', String(open));
   };
-  offersButton.addEventListener('click', () => setOffers(offersButton.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('click', event => { if (!offersButton.parentElement.contains(event.target)) setOffers(false); });
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', event => { if (!button.parentElement.contains(event.target)) setOpen(false); });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || offersButton.getAttribute('aria-expanded') !== 'true') return;
-    setOffers(false);
-    offersButton.focus();
+    if (event.key !== 'Escape' || button.getAttribute('aria-expanded') !== 'true') return;
+    setOpen(false);
+    button.focus();
   });
-}
+});
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && document.body.classList.contains('menu-open')) {
     closeMenu();
