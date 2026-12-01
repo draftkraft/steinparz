@@ -282,4 +282,46 @@
     <xhtml:link rel="alternate" hreflang="sk" href="https://teichhof.com/sk/ako-k-nam/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/anfahrt/" />
   </url>
+  <url>
+    <loc>https://teichhof.com/ausfluege/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/ausfluege/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/things-to-do/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/ausfluege/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/en/things-to-do/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/ausfluege/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/things-to-do/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/ausfluege/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/essen/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/essen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/eating-out/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/essen/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/en/eating-out/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/essen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/eating-out/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/essen/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/einkaufen/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/einkaufen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/shopping/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/einkaufen/" />
+  </url>
+  <url>
+    <loc>https://teichhof.com/en/shopping/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://teichhof.com/einkaufen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://teichhof.com/en/shopping/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://teichhof.com/einkaufen/" />
+  </url>
 </urlset>
